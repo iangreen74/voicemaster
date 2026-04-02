@@ -1,28 +1,52 @@
-# voice-to-text
+# VoiceMaster — Personal Voice-to-Text
 
-Personal voice dictation tool. Speak naturally, pause to think, copy clean
-paragraphs when ready.
+A local voice dictation app built on OpenAI Whisper. Speak, pause, think,
+then copy clean paragraphs. Designed for hands-free use.
 
-## Setup
+## Requirements
+
+- Python 3.10+
+- Linux with a display (X11 or Wayland)
+- Microphone
+
+## Setup (first time)
 
 ```bash
-cd ~/voice-to-text
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-python3 app.py
+# System dependencies (Ubuntu/Debian)
+sudo apt-get install -y python3-tk portaudio19-dev
+
+# Then run setup
+chmod +x setup.sh && ./setup.sh
 ```
 
-First run downloads the Whisper model (~150MB, once only).
+## Launch
 
-## Usage
+```bash
+./run.sh
+```
 
-- **Space** — start / stop recording
-- **Enter** — commit current transcript as a paragraph
-- **Cmd+A** — select all paragraphs
-- **Cmd+C** — copy selected text
-- **Clear** button — wipe everything and start over
-- Silence for 2+ seconds auto-punctuates a sentence
+First launch downloads the Whisper tiny.en model (~150MB).
+
+## Controls
+
+| Key | Action |
+|-----|--------|
+| Space | Start / stop recording |
+| Enter | Commit paragraph |
+| Ctrl+C | Copy all text |
+| Clear button | Wipe and start over |
+| Escape | Quit |
+
+## How to use
+
+1. Press Space to start recording
+2. Speak naturally — pause when you need to think
+3. Press Space to stop
+4. Review the transcribed text
+5. Press Enter to commit as a paragraph
+6. Repeat until you have what you need
+7. Ctrl+C to copy everything
+8. Paste wherever you need it
 
 ## Notes
 

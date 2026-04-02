@@ -5,6 +5,12 @@ echo "Setting up voice-to-text..."
 
 cd "$(dirname "$0")"
 
+# System dependencies (Ubuntu/Debian)
+if command -v apt-get &>/dev/null; then
+  echo "Installing system dependencies..."
+  sudo apt-get install -y python3-tk portaudio19-dev
+fi
+
 # Create venv if missing
 if [ ! -d "venv" ]; then
   python3 -m venv venv

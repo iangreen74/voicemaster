@@ -98,7 +98,7 @@ class VoiceApp:
             frame,
             bg=PANEL, fg=TEXT,
             insertbackground=ACCENT,
-            selectbackground="#00C48C44",
+            selectbackground="#00C48C",
             font=("Georgia", 15),
             wrap="word",
             relief="flat",
@@ -169,8 +169,8 @@ class VoiceApp:
         self.root.bind("<space>",   lambda e: self.toggle_recording())
         self.root.bind("<Return>",  lambda e: self.commit_paragraph())
         self.root.bind("<Escape>",  lambda e: self.root.quit())
-        self.root.bind("<Command-c>", lambda e: self.copy_all())
-        self.root.bind("<Command-a>", lambda e: self.select_all())
+        self.root.bind("<Control-c>", lambda e: self.copy_all())
+        self.root.bind("<Control-a>", lambda e: self.select_all())
 
     # ── model load ────────────────────────────────────────────────────────────
     def _load_model_bg(self):
